@@ -96,6 +96,7 @@ window.ZONES.docking_bay = {
         this.hasRifle = true;
         window.PLAYER_HAS_RIFLE = true;
         this.riflePickup.visible = false;
+        if (window.COMBAT) window.COMBAT.updateHUD();
         document.getElementById("comms").textContent = "ACQUIRED: M41A Pulse Rifle (99 rounds). Now find the blue Security Terminal.";
       }
     }
@@ -115,12 +116,12 @@ window.ZONES.docking_bay = {
       this.airlockDoor.position.x = this.doorOpenProgress;
     }
 
-    // Check Blast Door interaction / transition
+    // Transition to Crew Quarters once door is unlocked
     if (player.position.distanceTo(new THREE.Vector3(0, 0, -16.5)) < 2.5) {
       if (!this.doorUnlocked) {
         document.getElementById("comms").innerHTML = "<span class='warn'>BLAST DOOR LOCKED: Activate the glowing blue Security Terminal on the east wall.</span>";
       } else {
-        document.getElementById("comms").innerHTML = "<span class='warn'>AIRLOCK BREACHED — Ready to build Act 3: Crew Quarters + Working Pulse Rifle + Alien Stalker!</span>";
+        loadZone("crew_quarters");
       }
     }
   }
