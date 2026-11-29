@@ -50,33 +50,35 @@ function animate() {
   requestAnimationFrame(animate);
 
   if (currentZone && currentZone.mode === "space") {
-    // Space Shuttle Flight Controls
+    // Space Shuttle Flight Controls (A/D & Left/Right Arrows both turn)
     const thrust = 0.65;
     const turnSpeed = 0.025;
 
-    if (keys["arrowleft"]) player.rotation.y += turnSpeed;
-    if (keys["arrowright"]) player.rotation.y -= turnSpeed;
+    if (keys["a"] || keys["arrowleft"]) player.rotation.y += turnSpeed;
+    if (keys["d"] || keys["arrowright"]) player.rotation.y -= turnSpeed;
     if (keys["arrowup"]) player.rotation.x += turnSpeed * 0.6;
     if (keys["arrowdown"]) player.rotation.x -= turnSpeed * 0.6;
 
     if (keys["w"]) player.translateZ(-thrust);
     if (keys["s"]) player.translateZ(thrust * 0.6);
-    if (keys["a"]) player.translateX(-thrust * 0.6);
-    if (keys["d"]) player.translateX(thrust * 0.6);
+    if (keys["q"]) player.translateX(-thrust * 0.6);
+    if (keys["e"]) player.translateX(thrust * 0.6);
     if (keys["r"]) player.translateY(thrust * 0.6);
     if (keys["f"]) player.translateY(-thrust * 0.6);
 
     camera.position.copy(player.position);
     camera.rotation.copy(player.rotation);
   } else {
-    // On-Foot First-Person Controls inside the ship
+    // On-Foot First-Person Controls inside the ship (A/D turn left & right)
     const speed = 0.18;
-    if (keys["arrowleft"]) player.rotation.y += 0.035;
-    if (keys["arrowright"]) player.rotation.y -= 0.035;
-    if (keys["w"]) player.translateZ(-speed);
-    if (keys["s"]) player.translateZ(speed);
-    if (keys["a"]) player.translateX(-speed);
-    if (keys["d"]) player.translateX(speed);
+    const turnSpeed = 0.04;
+
+    if (keys["a"] || keys["arrowleft"]) player.rotation.y += turnSpeed;
+    if (keys["d"] || keys["arrowright"]) player.rotation.y -= turnSpeed;
+    if (keys["w"] || keys["arrowup"]) player.translateZ(-speed);
+    if (keys["s"] || keys["arrowdown"]) player.translateZ(speed);
+    if (keys["q"]) player.translateX(-speed);
+    if (keys["e"]) player.translateX(speed);
 
     camera.position.set(player.position.x, player.position.y + 1.6, player.position.z);
     camera.rotation.copy(player.rotation);
