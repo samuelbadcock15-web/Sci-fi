@@ -106,7 +106,7 @@ window.ZONES.space_approach = {
 
     if (player.position.distanceTo(beaconWorldPos) < 18) {
       document.getElementById("comms").textContent = "DOCKING CLAMPS ENGAGED. AIRLOCK OPENING...";
-      loadZone("hub"); // Transitions inside the ship! (Next we'll convert hub into Docking Bay 01)
+     loadZone("docking_bay");
     }
   }
 };
